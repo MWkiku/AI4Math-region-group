@@ -1,6 +1,7 @@
 const modules = [
   {
     id: 1,
+    pages: "6–7",
     path: "全景",
     title: "引言：问题、对象与主结论",
     summary: "建立两类稠密性问题，区分普通光滑逼近与紧支光滑逼近，并给出五条研究路径的全景。",
@@ -10,15 +11,17 @@ const modules = [
   },
   {
     id: 2,
+    pages: "8–10",
     path: "预备知识",
     title: "统一记号与公共工具",
-    summary: "集中定义加权混合差分半范数、三个空间、Hardy 条件与边界覆盖条件，并准备层测度和截断工具。",
+    summary: "集中定义加权混合差分半范数、三个空间、Hardy 条件与边界覆盖条件，并准备截断与控制收敛工具。",
     formula: "[f]X = ‖ |f(x)-f(y)| / |x-y|^(n/q+s) · d(y)^(-a) ‖Lp_x(Lq_y)",
-    route: ["逐项核对 X、X̂、X̃ 的范数分量。", "理解边界覆盖条件如何推出层测度上界。", "掌握振幅截断与两层控制收敛。"],
+    route: ["逐项核对 X、X̂、X̃ 的范数分量。", "理解边界覆盖条件，并在第三章引理 3.7 中追踪其如何导出边界层估计。", "掌握振幅截断与两层控制收敛。"],
     checks: ["我能解释权为什么只作用在内层变量 y。", "我能重证 |{d<u}∩B(z,ρ)| ≲ uρ^(n−1)。", "我知道几乎处处收敛为何不足以推出范数收敛。"]
   },
   {
     id: 3,
+    pages: "11–36",
     path: "路径二 · 主结果",
     title: "Hardy 加强空间中的光滑稠密性",
     summary: "在边界覆盖条件和 aq<1 下，证明紧支光滑函数在单、双 Hardy 加强空间的完整范数中稠密。",
@@ -28,6 +31,7 @@ const modules = [
   },
   {
     id: 4,
+    pages: "37–51",
     path: "路径一",
     title: "加强空间与原空间之间的关系",
     summary: "比较三个空间的集合包含、较弱拓扑下的闭包与范数差异，避免把严格包含和稠密性混为一谈。",
@@ -37,6 +41,7 @@ const modules = [
   },
   {
     id: 5,
+    pages: "52–85",
     path: "路径四",
     title: "Hardy 不等式下的原空间稠密性",
     summary: "区分全空间 Hardy 不等式与紧支 Hardy 不等式：前者给出空间相等和稠密性传递，后者识别紧支闭包。",
@@ -46,6 +51,7 @@ const modules = [
   },
   {
     id: 6,
+    pages: "86–100",
     path: "路径五",
     title: "加强空间与原空间的非稠密性反例",
     summary: "用临界、超临界边界权和常数函数揭示紧支逼近的真实障碍，并区分非平凡反例与空间退化。",
@@ -55,6 +61,7 @@ const modules = [
   },
   {
     id: 7,
+    pages: "101–114",
     path: "路径三",
     title: "局部化方法：传递与范数不等价",
     summary: "研究局部差分半范数何时可替代全域范数；给出范数等价时的闭包传递，以及权和混合指标造成的失败。",
@@ -64,6 +71,7 @@ const modules = [
   },
   {
     id: 8,
+    pages: "115–116",
     path: "统一结论",
     title: "结论、参数图景与后续问题",
     summary: "把普通光滑、加强范数紧支逼近和原始范数紧支逼近放入同一框架，并列出尚未覆盖的临界问题。",
@@ -163,7 +171,7 @@ function renderModules() {
         <h3>${item.title}</h3>
         <p>${item.summary}</p>
         <span class="formula">${item.formula}</span>
-        <div class="card-actions"><button class="read-button" data-open-id="${item.id}">打开精读讲义</button><span class="version-dot">独立章节 PDF</span></div>
+        <div class="card-actions"><button class="read-button" data-open-id="${item.id}">打开精读讲义</button><span class="version-dot">合订本第 ${item.pages} 页</span></div>
       </div>
     </article>`).join("");
   grid.querySelectorAll("[data-state-id]").forEach(btn => btn.addEventListener("click", () => cycleState(Number(btn.dataset.stateId))));
@@ -204,7 +212,7 @@ async function loadPdf(item) {
   }
   document.getElementById("pdfFrame").src = `${url}#view=FitH&toolbar=1`;
   document.getElementById("openExternal").href = url;
-  document.getElementById("pdfLabel").textContent = record ? `修订版 · ${record.name}` : `第 ${item.id} 章 · 原版`;
+  document.getElementById("pdfLabel").textContent = record ? `修订版 · ${record.name}` : `第 ${item.id} 章 · 合订本第 ${item.pages} 页`;
 }
 
 async function openModule(id) {
@@ -212,7 +220,7 @@ async function openModule(id) {
   currentModule = item;
   localStorage.setItem("triebel-last-module", String(id));
   if (getState(id) === "todo") setState(id, "active");
-  document.getElementById("dialogKicker").textContent = `MODULE ${String(id).padStart(2, "0")} · ${item.path}`;
+  document.getElementById("dialogKicker").textContent = `MODULE ${String(id).padStart(2, "0")} · ${item.path} · 合订本第 ${item.pages} 页`;
   document.getElementById("dialogTitle").textContent = item.title;
   document.getElementById("dialogSummary").textContent = item.summary;
   document.getElementById("dialogRoute").innerHTML = item.route.map(step => `<li>${step}</li>`).join("");
@@ -257,7 +265,7 @@ document.getElementById("restoreOriginal").addEventListener("click", async () =>
   if (!currentModule || !confirm("确定恢复该模块随网页发布的原版 PDF 吗？")) return;
   await dbDelete(currentModule.id);
   const dot = document.querySelector(`.module-card[data-id="${currentModule.id}"] .version-dot`);
-  dot.textContent = "独立章节 PDF";
+  dot.textContent = `合订本第 ${currentModule.pages} 页`;
   dot.classList.remove("custom");
   await loadPdf(currentModule);
 });
